@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wain-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_IDS
+        value: 103781973638-2kb36udvjefc89c46o7rq4mh9p69r6gh.apps.googleusercontent.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wain-db
+          property: connectionString
+databases:
+  - name: wain-db
+    plan: free
